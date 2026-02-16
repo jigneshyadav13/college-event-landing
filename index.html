@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFest 2026 | Innovation Starts Here</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4f46e5',
+            darkbg: '#0f172a'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<!-- ================= NAVBAR ================= -->
+<header class="fixed w-full bg-white shadow-md z-50">
+  <div class="container mx-auto flex justify-between items-center p-4">
+    <h1 class="text-2xl font-bold text-primary">TechFest 2026</h1>
+    
+    <nav class="hidden md:flex space-x-8 font-medium">
+      <a href="#about" class="hover:text-primary">About</a>
+      <a href="#schedule" class="hover:text-primary">Schedule</a>
+      <a href="#highlights" class="hover:text-primary">Highlights</a>
+      <a href="#register" class="hover:text-primary">Register</a>
+    </nav>
+
+    <!-- Mobile Button -->
+    <button id="menu-btn" class="md:hidden text-2xl">☰</button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-white p-4 space-y-4">
+    <a href="#about" class="block">About</a>
+    <a href="#schedule" class="block">Schedule</a>
+    <a href="#highlights" class="block">Highlights</a>
+    <a href="#register" class="block">Register</a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="h-screen bg-cover bg-center flex items-center justify-center text-white"
+style="background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c');">
+
+  <div class="bg-black bg-opacity-60 p-10 rounded-xl text-center max-w-3xl mt-20">
+    <h2 class="text-4xl md:text-6xl font-bold mb-6">TechFest 2026</h2>
+    <p class="text-lg md:text-xl mb-6">
+      Where Innovation Meets Inspiration
+    </p>
+
+    <!-- Countdown -->
+    <div id="countdown" class="flex justify-center space-x-6 text-xl font-bold mb-6"></div>
+
+    <a href="#register" class="bg-primary px-8 py-3 rounded-lg hover:bg-indigo-700 transition">
+      Register Now
+    </a>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="py-20 container mx-auto px-6 text-center opacity-0 translate-y-10 transition duration-700">
+  <h3 class="text-3xl font-bold mb-6">About The Event</h3>
+  <p class="max-w-3xl mx-auto text-lg text-gray-600">
+    TechFest 2026 is the ultimate college technology festival featuring hackathons,
+    workshops, startup showcases, cultural performances, and inspiring speakers.
+    Connect, learn, and innovate with top talent from across the region.
+  </p>
+</section>
+
+<!-- ================= SCHEDULE ================= -->
+<section id="schedule" class="bg-gray-100 py-20 opacity-0 translate-y-10 transition duration-700">
+  <div class="container mx-auto px-6">
+    <h3 class="text-3xl font-bold text-center mb-12">Event Schedule</h3>
+
+    <div class="relative border-l-4 border-primary max-w-2xl mx-auto space-y-10">
+      
+      <div class="pl-6">
+        <h4 class="font-bold text-xl">Opening Ceremony</h4>
+        <p class="text-gray-600">9:00 AM - Auditorium</p>
+      </div>
+
+      <div class="pl-6">
+        <h4 class="font-bold text-xl">Hackathon Begins</h4>
+        <p class="text-gray-600">10:00 AM - Innovation Lab</p>
+      </div>
+
+      <div class="pl-6">
+        <h4 class="font-bold text-xl">Guest Speaker Session</h4>
+        <p class="text-gray-600">3:00 PM - Main Hall</p>
+      </div>
+
+      <div class="pl-6">
+        <h4 class="font-bold text-xl">Cultural Night</h4>
+        <p class="text-gray-600">7:00 PM - Open Stage</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= HIGHLIGHTS ================= -->
+<section id="highlights" class="py-20 container mx-auto px-6 text-center opacity-0 translate-y-10 transition duration-700">
+  <h3 class="text-3xl font-bold mb-12">Event Highlights</h3>
+
+  <div class="grid md:grid-cols-3 gap-8">
+    <div class="bg-white p-6 rounded-xl shadow-lg hover:scale-105 transition">
+      <h4 class="text-xl font-bold mb-3">💻 24hr Hackathon</h4>
+      <p>Build innovative solutions and win exciting prizes.</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow-lg hover:scale-105 transition">
+      <h4 class="text-xl font-bold mb-3">🚀 Startup Expo</h4>
+      <p>Showcase your ideas to investors and mentors.</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow-lg hover:scale-105 transition">
+      <h4 class="text-xl font-bold mb-3">🎵 Cultural Night</h4>
+      <p>Music, dance, and entertainment to end the day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REGISTER ================= -->
+<section id="register" class="bg-darkbg text-white py-20 opacity-0 translate-y-10 transition duration-700">
+  <div class="container mx-auto px-6 text-center">
+    <h3 class="text-3xl font-bold mb-8">Register Now</h3>
+
+    <form class="max-w-xl mx-auto space-y-6" onsubmit="return validateForm()">
+      <input type="text" id="name" placeholder="Full Name"
+        class="w-full p-3 rounded text-black" required>
+
+      <input type="email" id="email" placeholder="Email Address"
+        class="w-full p-3 rounded text-black" required>
+
+      <select class="w-full p-3 rounded text-black">
+        <option>Hackathon</option>
+        <option>Workshop</option>
+        <option>Expo</option>
+      </select>
+
+      <button type="submit"
+        class="bg-primary px-8 py-3 rounded hover:bg-indigo-700 transition">
+        Submit Registration
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-black text-gray-400 text-center p-6">
+  © 2026 TechFest | Designed with Tailwind CSS
+</footer>
+
+<!-- ================= SCRIPTS ================= -->
+<script>
+  // Mobile Menu
+  document.getElementById("menu-btn").onclick = function () {
+    document.getElementById("mobile-menu").classList.toggle("hidden");
+  };
+
+  // Countdown Timer
+  const eventDate = new Date("March 30, 2026 09:00:00").getTime();
+  const countdown = document.getElementById("countdown");
+
+  setInterval(function () {
+    const now = new Date().getTime();
+    const distance = eventDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((distance / 1000 / 60) % 60);
+
+    countdown.innerHTML = days + "d " + hours + "h " + minutes + "m ";
+  }, 1000);
+
+  // Scroll Animation
+  const sections = document.querySelectorAll("section");
+  window.addEventListener("scroll", () => {
+    sections.forEach(section => {
+      const top = section.getBoundingClientRect().top;
+      if (top < window.innerHeight - 100) {
+        section.classList.remove("opacity-0", "translate-y-10");
+      }
+    });
+  });
+
+  // Form Validation
+  function validateForm() {
+    alert("Registration Successful!");
+    return true;
+  }
+</script>
+
+</body>
+</html>
